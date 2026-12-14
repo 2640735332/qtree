@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="qtree-default-expand" content="{{EXPAND_LEVEL}}" />
+<title>{{TITLE}} · qtree</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #f5f6f8; color-scheme: light; }
+  body { font-family: -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+  .markmap { width: 100vw; height: 100vh; }
+  #qtree-simple { width: 100%; height: 100%; display: block; }
+  @media print { html, body { background: #fff; } }
+</style>
+{{VENDOR_SCRIPTS}}
+</head>
+<body>
+<div class="markmap"><svg id="qtree-simple" aria-label="qtree"></svg></div>
+<script type="text/plain" id="qtree-source">
+{{OUTLINE}}
+</script>
+<script>
+  const { Transformer, Markmap, globalCSS } = window.markmap;
+  const style = document.createElement('style');
+  style.textContent = globalCSS;
+  document.head.appendChild(style);
+  const transformer = new Transformer();
+  const { root } = transformer.transform(document.getElementById('qtree-source').textContent);
+  Markmap.create(
+    document.getElementById('qtree-simple'),
+    {
+      maxWidth: 320,
+      colorFreezeLevel: 2,
+      initialExpandLevel: {{EXPAND_LEVEL}},
+      embedGlobalCSS: false,
+    },
+    root
+  );
+</script>
+</body>
+</html>

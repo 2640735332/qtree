@@ -1,0 +1,16 @@
+# Local-only Claude files
+.claude/settings.local.json
+
+# User-generated qtrees and demo output (not part of the public repo)
+qtrees/
+mindmap-demo.html
+
+# Python
+__pycache__/
+*.py[cod]
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
